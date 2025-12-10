@@ -81,3 +81,6 @@ node_modules/
 dist/
 *.class
 *.log
+
+
+lab4-backend/src/main/resources/static/

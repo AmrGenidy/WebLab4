@@ -30,12 +30,12 @@ public class PointService {
     public PointResponse addPoint(PointRequest req, User user) {
         long startTime = System.nanoTime();
 
-        boolean isHit = areaCheckService.checkHit(req.getX(), req.getY(), req.getR());
+        boolean isHit = areaCheckService.checkHit(req.x(), req.y(), req.r());
 
         Result result = Result.builder()
-                .x(req.getX())
-                .y(req.getY())
-                .r(req.getR())
+                .x(req.x())
+                .y(req.y())
+                .r(req.r())
                 .isHit(isHit)
                 .attemptTime(LocalDateTime.now())
                 .executionTime((System.nanoTime() - startTime) / 1000)
@@ -52,15 +52,15 @@ public class PointService {
     }
 
     private PointResponse convertToDto(Result result) {
-        return PointResponse.builder()
-                .id(result.getId())
-                .x(result.getX())
-                .y(result.getY())
-                .r(result.getR())
-                .isHit(result.isHit())
-                .attemptTime(result.getAttemptTime())
-                .executionTime(result.getExecutionTime())
-                .username(result.getUser().getUsername())
-                .build();
+        return new PointResponse(
+                result.getId(),
+                result.getX(),
+                result.getY(),
+                result.getR(),
+                result.isHit(),
+                result.getAttemptTime(),
+                result.getExecutionTime(),
+                result.getUser().getUsername()
+        );
     }
 }

@@ -39,7 +39,7 @@ public class AuthController {
     public ResponseEntity<?> login(@RequestBody @Valid AuthRequest request, HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
         try {
             Authentication authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
+                    new UsernamePasswordAuthenticationToken(request.username(), request.password())
             );
 
             SecurityContext context = SecurityContextHolder.createEmptyContext();
